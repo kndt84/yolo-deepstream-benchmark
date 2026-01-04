@@ -1,0 +1,45 @@
+# Input/Output directories
+input/*
+output/*
+logs/*
+!input/.gitkeep
+!output/.gitkeep
+!logs/.gitkeep
+
+# TensorRT engine files
+*.engine
+*.plan
+
+# Model files
+*.pt
+*.onnx
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,49 @@
+%YAML:1.0
+
+BaseConfig:
+  minDetectorConfidence: 0.0    # If confidence is less than this, the object will not be tracked
+
+TargetManagement:
+  preserveStreamUpdateOrder: 0  # 0 = disable, 1 = enable, whether to preserve stream order or not
+  maxTargetsPerStream: 150      # Maximum number of targets to track per stream
+  minIouDiff4NewTarget: 0.2     # Target with IoU difference > this will be considered as new target
+  minTrackerConfidence: 0.2     # If confidence < this, delete target
+  probationAge: 3               # Target will be in probation state for this many frames before being tracked
+  maxShadowTrackingAge: 30      # Maximum age to keep tracking an object after it disappears
+  earlyTerminationAge: 1        # Age at which to terminate a target early (if still in probation)
+
+TrajectoryManagement:
+  useUniqueID: 0                # 0 = disable, 1 = enable, whether to use unique ID across streams
+
+DataAssociator:
+  dataAssociatorType: 0         # 0 = IOU-based, 1 = visual-based
+  associationMatcherType: 0     # 0 = Greedy, 1 = Global optimal
+  checkClassMatch: 1            # 0 = disable, 1 = enable, whether to check class match or not
+  minMatchingScore4Overall: 0.0 # Minimum matching score for overall similarity
+  minMatchingScore4SizeSimilarity: 0.5    # Min score for size similarity
+  minMatchingScore4Iou: 0.2     # Minimum matching score for IoU
+  minMatchingScore4VisualSimilarity: 0.5  # Min score for visual similarity
+  matchingScoreWeight4VisualSimilarity: 0.0  # Weight for visual similarity (0 = disable visual matching)
+  matchingScoreWeight4SizeSimilarity: 0.0    # Weight for size similarity
+  matchingScoreWeight4Iou: 1.0              # Weight for IoU similarity
+  tentativeDetectorConfidence: 0.2           # Confidence threshold for tentative detection
+  minTrackingConfidenceDuringInactive: 0.1   # Min confidence during inactive period
+
+StateEstimator:
+  stateEstimatorType: 1         # 0 = None, 1 = Simple Kalman filter, 2 = KLT tracker
+  processNoiseVar4Loc: 2.0      # Process noise variance for location
+  processNoiseVar4Size: 1.0     # Process noise variance for size
+  processNoiseVar4Vel: 0.1      # Process noise variance for velocity
+  measurementNoiseVar4Detector: 4.0  # Measurement noise variance for detector
+  measurementNoiseVar4Tracker: 16.0  # Measurement noise variance for tracker
+
+VisualTracker:
+  visualTrackerType: 1          # 0 = None, 1 = DCF tracker, 2 = KLT tracker
+  minMatchingScore4VisualTracker: 0.05  # Min matching score for visual tracker
+  useColorNames: 1              # 0 = disable, 1 = enable, whether to use color names or not
+  useHog: 1                     # 0 = disable, 1 = enable, whether to use HOG or not
+  featureImgSizeLevel: 3        # 0~5, feature image size level (larger = more accurate but slower)
+  useGpuForVisualTracker: 1     # 0 = CPU, 1 = GPU, whether to use GPU for visual tracker
+  sigma_w: 0.01                 # Spatial bandwidth in regularization term
+  sigma_e: 625.0                # Energy threshold for feature extraction
+  nIteration: 2                 # Number of iterations for tracker update
